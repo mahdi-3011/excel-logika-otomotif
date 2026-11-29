@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Excel Logic Master - Otomotif Edition</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <div class="app-container">
+
+        <!-- HALAMAN LOGIN -->
+        <section id="login-screen" class="screen active">
+            <div class="login-box card">
+                <i class="fa-solid fa-microchip fa-3x text-blue mb-2"></i>
+                <h2>Excel Logic Master</h2>
+                <p class="subtitle">Fungsi Logika – Edisi Otomotif</p>
+                <input type="text" id="username" placeholder="Masukkan Nama / NIM..." autocomplete="off">
+                <button class="btn btn-primary" onclick="login()">Masuk Bengkel Digital</button>
+            </div>
+        </section>
+
+        <!-- HALAMAN MENU UTAMA -->
+        <section id="menu-screen" class="screen">
+            <div class="dashboard-header">
+                <div>
+                    <h2><i class="fa-solid fa-wrench"></i> Dashboard Logika Otomotif</h2>
+                    <p>Teknisi Data: <span id="display-name" class="fw-bold text-blue"></span></p>
+                </div>
+                <div class="stats-box">
+                    <div>🏆 Skor Tertinggi: <span id="highest-score">0</span></div>
+                    <div>🎖️ Gelar: <span id="player-badge">Logic Apprentice</span></div>
+                </div>
+            </div>
+
+            <div class="menu-grid">
+                <button class="menu-card" onclick="showScreen('level-screen')">
+                    <i class="fa-solid fa-play fa-2x text-blue mb-1"></i>
+                    <h3>Mulai Tantangan</h3>
+                    <p>Uji kemampuan IF, AND, OR, dan IFERROR.</p>
+                </button>
+                <button class="menu-card" onclick="showLeaderboard()">
+                    <i class="fa-solid fa-trophy fa-2x text-blue mb-1"></i>
+                    <h3>Leaderboard</h3>
+                    <p>Peringkat mahasiswa terbaik (Lokal).</p>
+                </button>
+                <button class="menu-card" onclick="showScreen('guide-screen')">
+                    <i class="fa-solid fa-book-open fa-2x text-blue mb-1"></i>
+                    <h3>Kamus Logika</h3>
+                    <p>Ringkasan sintaks fungsi logika Excel.</p>
+                </button>
+                <button class="menu-card btn-outline" onclick="logout()">
+                    <i class="fa-solid fa-right-from-bracket fa-2x mb-1"></i>
+                    <h3>Keluar</h3>
+                    <p>Ganti akun pemain.</p>
+                </button>
+            </div>
+        </section>
+
+        <!-- HALAMAN PILIH LEVEL -->
+        <section id="level-screen" class="screen">
+            <div class="dashboard-header">
+                <h2><i class="fa-solid fa-layer-group"></i> Pilih Level Logika</h2>
+                <button class="btn btn-sm btn-outline" onclick="showScreen('menu-screen')">Kembali</button>
+            </div>
+            <div class="level-grid">
+                <div class="level-card" onclick="startGame(1)">
+                    <span class="level-tag">Level 1</span>
+                    <h3>IF Tunggal</h3>
+                    <p>Logika 1 kondisi: Uji emisi & jadwal ganti oli.</p>
+                    <small>⏱️ 40 detik / soal</small>
+                </div>
+                <div class="level-card" onclick="startGame(2)">
+                    <span class="level-tag">Level 2</span>
+                    <h3>AND & OR</h3>
+                    <p>Uji syarat ganda: Sensor mesin & garansi servis.</p>
+                    <small>⏱️ 35 detik / soal</small>
+                </div>
+                <div class="level-card" onclick="startGame(3)">
+                    <span class="level-tag">Level 3</span>
+                    <h3>Kombinasi IF + AND/OR</h3>
+                    <p>Diagnosa kelayakan jalan & diskon member.</p>
+                    <small>⏱️ 30 detik / soal</small>
+                </div>
+                <div class="level-card" onclick="startGame(4)">
+                    <span class="level-tag">Level 4</span>
+                    <h3>IF Bertingkat & IFERROR</h3>
+                    <p>Klasifikasi kondisi aki & anti-error rasio BBM.</p>
+                    <small>⏱️ 25 detik / soal</small>
+                </div>
+            </div>
+        </section>
+
+        <!-- HALAMAN GAMEPLAY -->
+        <section id="game-screen" class="screen">
+            <div class="game-header">
+                <div class="game-info">
+                    <span id="level-indicator" class="badge">Level 1</span>
+                    <span class="progress-text">Soal <span id="question-number">1</span>/<span id="question-total">2</span></span>
+                    <span class="score-display">Skor: <span id="current-score">0</span></span>
+                </div>
+                <div class="timer-box">
+                    <i class="fa-regular fa-clock"></i> <span id="timer">00:40</span>
+                </div>
+            </div>
+
+            <div class="scenario-box">
+                <h3 id="question-text">Skenario...</h3>
+                <p id="question-hint" class="hint-text"></p>
+            </div>
+
+            <div class="excel-container">
+                <table class="excel-table" id="excel-table">
+                    <!-- Tabel di-generate oleh JS -->
+                </table>
+            </div>
+
+            <div class="input-section">
+                <div class="formula-bar">
+                    <div class="fx-icon">fx</div>
+                    <input type="text" id="answer-input" placeholder="Ketik rumus Excel di sini (contoh: =IF(B2>=75,&quot;Lulus&quot;,&quot;Gagal&quot;))..." autocomplete="off">
+                </div>
+                <div class="action-row mt-2">
+                    <button class="btn btn-success" onclick="checkAnswer()">Kirim Rumus</button>
+                    <button class="btn btn-outline" onclick="endGame()">Menyerah</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- HALAMAN HASIL / PEMBAHASAN -->
+        <section id="result-screen" class="screen">
+            <div class="result-box card">
+                <h2 id="result-title">Hasil</h2>
+                <p id="result-message" class="mt-1"></p>
+                <div class="educational-box">
+                    <h4><i class="fa-solid fa-lightbulb"></i> Pembahasan Logika</h4>
+                    <p id="explanation-text"></p>
+                </div>
+                <div class="action-row mt-2">
+                    <button id="next-btn" class="btn btn-primary" onclick="nextQuestion()">Soal Berikutnya</button>
+                    <button class="btn btn-outline" onclick="endGame()">Selesai & Simpan Skor</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- HALAMAN LEADERBOARD -->
+        <section id="leaderboard-screen" class="screen">
+            <div class="dashboard-header">
+                <h2><i class="fa-solid fa-trophy"></i> Leaderboard (Lokal)</h2>
+                <button class="btn btn-sm btn-outline" onclick="showScreen('menu-screen')">Kembali</button>
+            </div>
+            <div class="card">
+                <table class="leaderboard-table">
+                    <thead>
+                        <tr>
+                            <th>Rank</th>
+                            <th>Nama / NIM</th>
+                            <th>Skor Tertinggi</th>
+                            <th>Level Maks</th>
+                        </tr>
+                    </thead>
+                    <tbody id="leaderboard-body"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- HALAMAN KAMUS LOGIKA -->
+        <section id="guide-screen" class="screen">
+            <div class="dashboard-header">
+                <h2><i class="fa-solid fa-book-open"></i> Kamus Fungsi Logika Excel</h2>
+                <button class="btn btn-sm btn-outline" onclick="showScreen('menu-screen')">Kembali</button>
+            </div>
+            <div class="card guide-list">
+                <div class="guide-item">
+                    <h4>1. IF Tunggal</h4>
+                    <code>=IF(kondisi, "Jika Benar", "Jika Salah")</code>
+                    <p>Contoh: <code>=IF(B2>=5000, "Ganti Oli", "Aman")</code></p>
+                </div>
+                <div class="guide-item">
+                    <h4>2. AND (Semua syarat harus terpenuhi)</h4>
+                    <code>=AND(syarat1, syarat2)</code>
+                    <p>Menghasilkan <b>TRUE</b> hanya jika semua syarat benar.</p>
+                </div>
+                <div class="guide-item">
+                    <h4>3. OR (Minimal satu syarat terpenuhi)</h4>
+                    <code>=OR(syarat1, syarat2)</code>
+                    <p>Menghasilkan <b>TRUE</b> jika salah satu atau semua syarat benar.</p>
+                </div>
+                <div class="guide-item">
+                    <h4>4. IF Bertingkat (Nested IF)</h4>
+                    <code>=IF(kondisi1, "A", IF(kondisi2, "B", "C"))</code>
+                    <p>Digunakan untuk klasifikasi lebih dari 2 hasil (misal: Baik, Sedang, Rusak).</p>
+                </div>
+                <div class="guide-item">
+                    <h4>5. IFERROR</h4>
+                    <code>=IFERROR(rumus_utama, "Pesan Pengganti")</code>
+                    <p>Mencegah tampilan <code>#DIV/0!</code> atau <code>#VALUE!</code> saat data kosong/nol.</p>
+                </div>
+                <p class="mt-2"><small>*Catatan: Di game ini Anda bebas menggunakan pemisah koma (<code>,</code>) atau titik koma (<code>;</code>).</small></p>
+            </div>
+        </section>
+
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
